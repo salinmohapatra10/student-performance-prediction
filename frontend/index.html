@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Performance Predictor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar"><div class="brand"><span class="logo">SP</span> Student<span>Predict</span></div><a href="/docs" target="_blank">API Docs ↗</a></header>
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">AI-POWERED ACADEMIC INSIGHTS</div>
+      <h1>Understand potential.<br><em>Support success.</em></h1>
+      <p>Enter a few academic indicators to estimate a student's final score and identify opportunities to improve.</p>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><div><h2>Student details</h2><p>Fill in the information below to generate a prediction.</p></div><span class="step">01 / INPUT</span></div>
+      <form id="prediction-form">
+        <div class="fields">
+          <label>Daily study hours <span>Hours per day</span><input type="number" name="study_hours" min="0" max="24" step="0.1" value="4.5" required></label>
+          <label>Attendance <span>Percentage</span><input type="number" name="attendance" min="0" max="100" step="0.1" value="85" required></label>
+          <label>Previous score <span>Out of 100</span><input type="number" name="previous_score" min="0" max="100" step="0.1" value="70" required></label>
+          <label>Assignments completed <span>Number completed</span><input type="number" name="assignments_completed" min="0" max="100" step="1" value="12" required></label>
+          <label>Sleep hours <span>Hours per night</span><input type="number" name="sleep_hours" min="0" max="24" step="0.1" value="7" required></label>
+        </div>
+        <button id="submit-btn" type="submit">Predict student performance <span>→</span></button>
+        <p class="hint">This is an educational estimate, not a guaranteed result or a substitute for teacher assessment.</p>
+      </form>
+      <section id="result" class="result hidden" aria-live="polite">
+        <div class="result-top"><div><div class="eyebrow">PREDICTION RESULT</div><h2>Estimated final score</h2></div><span id="category" class="category"></span></div>
+        <div class="score-line"><strong id="score">--</strong><span>/ 100</span></div>
+        <div class="track"><div id="bar"></div></div>
+        <p id="message"></p>
+      </section>
+      <p id="error" class="error hidden" role="alert"></p>
+    </section>
+    <footer>Student Performance Prediction · Built with Python, FastAPI & Machine Learning</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
