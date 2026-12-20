@@ -20,6 +20,6 @@ jobs:
       - name: Train ML model
         run: python -m src.train
       - name: Run tests
-        run: pytest -q
+        run: PYTHONPATH=. pytest -q
       - name: Build Docker image
         run: docker build -t student-performance-predictor:${{ github.sha }} .
